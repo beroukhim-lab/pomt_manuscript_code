@@ -1,5 +1,4 @@
 # POMT Manuscript Code Archive
-======
 This github repository describes the code and data sources used to generate the figures described in the following manuscript:
 https://www.biorxiv.org/content/10.1101/2025.08.18.670743v1
 
