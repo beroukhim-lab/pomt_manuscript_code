@@ -1,0 +1,429 @@
+CellProfiler Pipeline: http://www.cellprofiler.org
+Version:5
+DateRevision:428
+GitHash:
+ModuleCount:28
+HasImagePlaneDetails:False
+
+Images:[module_num:1|svn_version:'Unknown'|variable_revision_number:2|show_window:False|notes:['Input:', '- raw images (FDPV and TDPV prefixes)', '- illumination correction fucntions for each channel']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    :
+    Filter images?:Images only
+    Select the rule criteria:and (extension does isimage) (directory doesnot containregexp "[\\\\/]\\.")
+
+Metadata:[module_num:2|svn_version:'Unknown'|variable_revision_number:6|show_window:False|notes:['The Metadata module optionally allows you to extract information describing your images (i.e, metadata) which will be stored along with your measurements. This information can be contained in the file name and/or location, or in an external file.']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Extract metadata?:Yes
+    Metadata data type:Text
+    Metadata types:{}
+    Extraction method count:1
+    Metadata extraction method:Extract from file/folder names
+    Metadata source:File name
+    Regular expression to extract from file name:^(?P<SamplePrefix>[A-Z]{2,4})_(?P<Date>[0-9]{6}) (?P<Variant>.*) V5 ER (?P<ImageNumber>[0-9]{3}).tif
+    Regular expression to extract from folder name:(?P<Date>[0-9]{4}_[0-9]{2}_[0-9]{2})$
+    Extract metadata from:All images
+    Select the filtering criteria:and (file does contain "")
+    Metadata file location:Elsewhere...|
+    Match file and image metadata:[]
+    Use case insensitive matching?:No
+    Metadata file name:None
+    Does cached metadata exist?:No
+
+NamesAndTypes:[module_num:3|svn_version:'Unknown'|variable_revision_number:8|show_window:False|notes:['The NamesAndTypes module allows you to assign a meaningful name to each image by which other modules will refer to it.']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Assign a name to:Images matching rules
+    Select the image type:Color image
+    Name to assign these images:Orig_multichanel
+    Match metadata:[]
+    Image set matching method:Order
+    Set intensity range from:Image metadata
+    Assignments count:1
+    Single images count:3
+    Maximum intensity:255.0
+    Process as 3D?:No
+    Relative pixel spacing in X:1.0
+    Relative pixel spacing in Y:1.0
+    Relative pixel spacing in Z:1.0
+    Select the rule criteria:and (file doesnot contain "Illum")
+    Name to assign these images:Orig_multichannel
+    Name to assign these objects:Cell
+    Select the image type:Color image
+    Set intensity range from:Image metadata
+    Maximum intensity:255.0
+    Single image location:file:/Users/emigliet/Documents/GitHub/emiglietta_projects/2024_RameenDFCI_Golgi-ER_Localization/DFCI_20240115/illum/IllumV5.tiff
+    Name to assign this image:IllumV5
+    Name to assign these objects:Nucleus
+    Select the image type:Grayscale image
+    Set intensity range from:Image metadata
+    Maximum intensity:255.0
+    Single image location:file:/Users/emigliet/Documents/GitHub/emiglietta_projects/2024_RameenDFCI_Golgi-ER_Localization/DFCI_20240115/illum/IllumER.tiff
+    Name to assign this image:IllumER
+    Name to assign these objects:Cytoplasm
+    Select the image type:Grayscale image
+    Set intensity range from:Image metadata
+    Maximum intensity:255.0
+    Single image location:file:/Users/emigliet/Documents/GitHub/emiglietta_projects/2024_RameenDFCI_Golgi-ER_Localization/DFCI_20240115/illum/IllumDAPI.tiff
+    Name to assign this image:IllumDAPI
+    Name to assign these objects:Speckle
+    Select the image type:Grayscale image
+    Set intensity range from:Image metadata
+    Maximum intensity:255.0
+
+Groups:[module_num:4|svn_version:'Unknown'|variable_revision_number:2|show_window:False|notes:['The Groups module optionally allows you to split your list of images into image subsets (groups) which will be processed independently of each other. Examples of groupings include screening batches, microtiter plates, time-lapse movies, etc.']|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Do you want to group your images?:No
+    grouping metadata count:1
+    Metadata category:None
+
+ColorToGray:[module_num:5|svn_version:'Unknown'|variable_revision_number:4|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:Orig_multichannel
+    Conversion method:Split
+    Image type:Channels
+    Name the output image:OrigGray
+    Relative weight of the red channel:1.0
+    Relative weight of the green channel:1.0
+    Relative weight of the blue channel:1.0
+    Convert red to gray?:Yes
+    Name the output image:OrigRCAS1
+    Convert green to gray?:Yes
+    Name the output image:OrigDAPI
+    Convert blue to gray?:Yes
+    Name the output image:OrigV5
+    Convert hue to gray?:Yes
+    Name the output image:OrigHue
+    Convert saturation to gray?:Yes
+    Name the output image:OrigSaturation
+    Convert value to gray?:Yes
+    Name the output image:OrigValue
+    Channel count:3
+    Channel number:2
+    Relative weight of the channel:1.0
+    Image name:OrigDAPI
+    Channel number:1
+    Relative weight of the channel:1.0
+    Image name:OrigV5
+    Channel number:3
+    Relative weight of the channel:1.0
+    Image name:OrigER
+
+CorrectIlluminationApply:[module_num:6|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:OrigDAPI
+    Name the output image:CorrDAPI
+    Select the illumination function:IllumDAPI
+    Select how the illumination function is applied:Divide
+    Set output image values less than 0 equal to 0?:Yes
+    Set output image values greater than 1 equal to 1?:Yes
+
+CorrectIlluminationApply:[module_num:7|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:OrigER
+    Name the output image:CorrER
+    Select the illumination function:IllumER
+    Select how the illumination function is applied:Divide
+    Set output image values less than 0 equal to 0?:Yes
+    Set output image values greater than 1 equal to 1?:Yes
+
+CorrectIlluminationApply:[module_num:8|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:OrigV5
+    Name the output image:CorrV5
+    Select the illumination function:IllumV5
+    Select how the illumination function is applied:Divide
+    Set output image values less than 0 equal to 0?:Yes
+    Set output image values greater than 1 equal to 1?:Yes
+
+Resize:[module_num:9|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:CorrDAPI
+    Name the output image:DAPI_small
+    Resizing method:Resize by a fraction or multiple of the original size
+    X Resizing factor:0.25
+    Y Resizing factor:0.25
+    Z Resizing factor:1
+    Width (x) of the final image:100
+    Height (y) of the final image:100
+    # of planes (z) in the final image:10
+    Interpolation method:Nearest Neighbor
+    Method to specify the dimensions:Manual
+    Select the image with the desired dimensions:None
+    Additional image count:0
+
+Resize:[module_num:10|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:CorrER
+    Name the output image:ER_small
+    Resizing method:Resize by a fraction or multiple of the original size
+    X Resizing factor:0.25
+    Y Resizing factor:0.25
+    Z Resizing factor:1
+    Width (x) of the final image:100
+    Height (y) of the final image:100
+    # of planes (z) in the final image:10
+    Interpolation method:Nearest Neighbor
+    Method to specify the dimensions:Manual
+    Select the image with the desired dimensions:None
+    Additional image count:0
+
+Resize:[module_num:11|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:CorrV5
+    Name the output image:V5_small
+    Resizing method:Resize by a fraction or multiple of the original size
+    X Resizing factor:0.25
+    Y Resizing factor:0.25
+    Z Resizing factor:1
+    Width (x) of the final image:100
+    Height (y) of the final image:100
+    # of planes (z) in the final image:10
+    Interpolation method:Nearest Neighbor
+    Method to specify the dimensions:Manual
+    Select the image with the desired dimensions:None
+    Additional image count:0
+
+IdentifyPrimaryObjects:[module_num:12|svn_version:'Unknown'|variable_revision_number:15|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:DAPI_small
+    Name the primary objects to be identified:Nuclei_small
+    Typical diameter of objects, in pixel units (Min,Max):15,60
+    Discard objects outside the diameter range?:Yes
+    Discard objects touching the border of the image?:Yes
+    Method to distinguish clumped objects:Intensity
+    Method to draw dividing lines between clumped objects:Intensity
+    Size of smoothing filter:3
+    Suppress local maxima that are closer than this minimum allowed distance:20
+    Speed up by using lower-resolution image to find local maxima?:Yes
+    Fill holes in identified objects?:After both thresholding and declumping
+    Automatically calculate size of smoothing filter for declumping?:No
+    Automatically calculate minimum allowed distance between local maxima?:No
+    Handling of objects if excessive number of objects identified:Continue
+    Maximum number of objects:500
+    Use advanced settings?:Yes
+    Threshold setting version:12
+    Threshold strategy:Global
+    Thresholding method:Minimum Cross-Entropy
+    Threshold smoothing scale:1.3488
+    Threshold correction factor:1.1
+    Lower and upper bounds on threshold:0.0,1.0
+    Manual threshold:0.0
+    Select the measurement to threshold with:None
+    Two-class or three-class thresholding?:Three classes
+    Log transform before thresholding?:Yes
+    Assign pixels in the middle intensity class to the foreground or the background?:Background
+    Size of adaptive window:50
+    Lower outlier fraction:0.05
+    Upper outlier fraction:0.05
+    Averaging method:Mean
+    Variance method:Standard deviation
+    # of deviations:2.0
+    Thresholding method:Minimum Cross-Entropy
+
+RescaleIntensity:[module_num:13|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:ER_small
+    Name the output image:RescaleER
+    Rescaling method:Stretch each image to use the full intensity range
+    Method to calculate the minimum intensity:Custom
+    Method to calculate the maximum intensity:Custom
+    Lower intensity limit for the input image:0.0
+    Upper intensity limit for the input image:1.0
+    Intensity range for the input image:0.0,1.0
+    Intensity range for the output image:0.0,1.0
+    Select image to match in maximum intensity:None
+    Divisor value:1.0
+    Divisor measurement:None
+
+RescaleIntensity:[module_num:14|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input image:V5_small
+    Name the output image:RescaleV5
+    Rescaling method:Stretch each image to use the full intensity range
+    Method to calculate the minimum intensity:Custom
+    Method to calculate the maximum intensity:Custom
+    Lower intensity limit for the input image:0.0
+    Upper intensity limit for the input image:1.0
+    Intensity range for the input image:0.0,1.0
+    Intensity range for the output image:0.0,1.0
+    Select image to match in maximum intensity:None
+    Divisor value:1.0
+    Divisor measurement:None
+
+ImageMath:[module_num:15|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Operation:Maximum
+    Raise the power of the result by:1.0
+    Multiply the result by:1.0
+    Add to result:0.0
+    Set values less than 0 equal to 0?:Yes
+    Set values greater than 1 equal to 1?:Yes
+    Replace invalid values with 0?:Yes
+    Ignore the image masks?:No
+    Name the output image:ER_V5
+    Image or measurement?:Image
+    Select the first image:RescaleV5
+    Multiply the first image by:1.0
+    Measurement:
+    Image or measurement?:Image
+    Select the second image:RescaleER
+    Multiply the second image by:1.0
+    Measurement:
+
+IdentifySecondaryObjects:[module_num:16|svn_version:'Unknown'|variable_revision_number:10|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input objects:Nuclei_small
+    Name the objects to be identified:Cells_small
+    Select the method to identify the secondary objects:Watershed - Image
+    Select the input image:ER_V5
+    Number of pixels by which to expand the primary objects:10
+    Regularization factor:0.05
+    Discard secondary objects touching the border of the image?:No
+    Discard the associated primary objects?:No
+    Name the new primary objects:FilteredNuclei
+    Fill holes in identified objects?:Yes
+    Threshold setting version:12
+    Threshold strategy:Global
+    Thresholding method:Otsu
+    Threshold smoothing scale:1.3488
+    Threshold correction factor:1.0
+    Lower and upper bounds on threshold:0.0,1.0
+    Manual threshold:0.0
+    Select the measurement to threshold with:None
+    Two-class or three-class thresholding?:Three classes
+    Log transform before thresholding?:Yes
+    Assign pixels in the middle intensity class to the foreground or the background?:Foreground
+    Size of adaptive window:50
+    Lower outlier fraction:0.05
+    Upper outlier fraction:0.05
+    Averaging method:Mean
+    Variance method:Standard deviation
+    # of deviations:2.0
+    Thresholding method:Minimum Cross-Entropy
+
+IdentifyTertiaryObjects:[module_num:17|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the larger identified objects:Cells_small
+    Select the smaller identified objects:Nuclei_small
+    Name the tertiary objects to be identified:Cytoplasm_small
+    Shrink smaller object prior to subtraction?:No
+
+OverlayOutlines:[module_num:18|svn_version:'Unknown'|variable_revision_number:4|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Display outlines on a blank image?:No
+    Select image on which to display outlines:ER_V5
+    Name the output image:Overlay
+    Outline display mode:Color
+    Select method to determine brightness of outlines:Max of image
+    How to outline:Inner
+    Select outline color:#FB00E2
+    Select objects to display:Nuclei_small
+    Select outline color:Green
+    Select objects to display:Cells_small
+
+SaveImages:[module_num:19|svn_version:'Unknown'|variable_revision_number:16|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the type of image to save:Image
+    Select the image to save:Overlay
+    Select method for constructing file names:From image filename
+    Select image name for file prefix:Orig_multichannel
+    Enter single file name:OrigBlue
+    Number of digits:4
+    Append a suffix to the image file name?:No
+    Text to append to the image name:
+    Saved file format:tiff
+    Output file location:Default Output Folder sub-folder|overlays
+    Image bit depth:No conversion
+    Overwrite existing files without warning?:Yes
+    When to save:Every cycle
+    Record the file and path information to the saved image?:No
+    Create subfolders in the output folder?:No
+    Base image folder:Elsewhere...|
+    How to save the series:T (Time)
+    Save with lossless compression?:Yes
+
+ResizeObjects:[module_num:20|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input object:Cells_small
+    Name the output object:Cells
+    Method:Factor
+    X Factor:4
+    Y Factor:4
+    Z Factor:1
+    Width (X):100
+    Height (Y):100
+    Planes (Z):10
+    Select the image with the desired dimensions:None
+
+ResizeObjects:[module_num:21|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input object:Nuclei_small
+    Name the output object:Nuclei
+    Method:Factor
+    X Factor:4
+    Y Factor:4
+    Z Factor:1
+    Width (X):100
+    Height (Y):100
+    Planes (Z):10
+    Select the image with the desired dimensions:None
+
+ResizeObjects:[module_num:22|svn_version:'Unknown'|variable_revision_number:3|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select the input object:Cytoplasm_small
+    Name the output object:Cytoplasm
+    Method:Factor
+    X Factor:4
+    Y Factor:4
+    Z Factor:1
+    Width (X):100
+    Height (Y):100
+    Planes (Z):10
+    Select the image with the desired dimensions:None
+
+MeasureColocalization:[module_num:23|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select images to measure:OrigER, OrigV5
+    Set threshold as percentage of maximum intensity for the images:15
+    Select where to measure correlation:Within objects
+    Select objects to measure:Cells, Cytoplasm
+    Run all metrics?:No
+    Calculate correlation and slope metrics?:Yes
+    Calculate the Manders coefficients?:Yes
+    Calculate the Rank Weighted Colocalization coefficients?:Yes
+    Calculate the Overlap coefficients?:No
+    Calculate the Manders coefficients using Costes auto threshold?:No
+    Method for Costes thresholding:Faster
+
+MeasureColocalization:[module_num:24|svn_version:'Unknown'|variable_revision_number:5|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select images to measure:CorrER, CorrV5
+    Set threshold as percentage of maximum intensity for the images:15
+    Select where to measure correlation:Within objects
+    Select objects to measure:Cells, Cytoplasm
+    Run all metrics?:No
+    Calculate correlation and slope metrics?:Yes
+    Calculate the Manders coefficients?:Yes
+    Calculate the Rank Weighted Colocalization coefficients?:Yes
+    Calculate the Overlap coefficients?:No
+    Calculate the Manders coefficients using Costes auto threshold?:No
+    Method for Costes thresholding:Faster
+
+MeasureRWCperObj:[module_num:25|svn_version:'Unknown'|variable_revision_number:1|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select images to measure:OrigER, OrigV5
+    Set threshold as percentage of maximum intensity for the images:15
+    Select objects to measure:Cells, Cytoplasm
+    Calculate the Rank Weighted Colocalization coefficients?:Yes
+
+MeasureRWCperObj:[module_num:26|svn_version:'Unknown'|variable_revision_number:1|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select images to measure:CorrER, CorrV5
+    Set threshold as percentage of maximum intensity for the images:15
+    Select objects to measure:Cells, Cytoplasm
+    Calculate the Rank Weighted Colocalization coefficients?:Yes
+
+MeasureObjectIntensity:[module_num:27|svn_version:'Unknown'|variable_revision_number:4|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:False]
+    Select images to measure:CorrER, CorrV5, OrigER, OrigV5
+    Select objects to measure:Cells, Cytoplasm
+
+ExportToSpreadsheet:[module_num:28|svn_version:'Unknown'|variable_revision_number:13|show_window:False|notes:[]|batch_state:array([], dtype=uint8)|enabled:True|wants_pause:True]
+    Select the column delimiter:Comma (",")
+    Add image metadata columns to your object data file?:Yes
+    Add image file and folder names to your object data file?:No
+    Select the measurements to export:Yes
+    Calculate the per-image mean values for object measurements?:No
+    Calculate the per-image median values for object measurements?:No
+    Calculate the per-image standard deviation values for object measurements?:No
+    Output file location:Default Output Folder sub-folder|measurements
+    Create a GenePattern GCT file?:No
+    Select source of sample row name:Metadata
+    Select the image to use as the identifier:None
+    Select the metadata to use as the identifier:None
+    Export all measurement types?:No
+    Press button to select measurements:Cells|Intensity_MeanIntensity_CorrV5,Cells|Intensity_MeanIntensity_OrigER,Cells|Intensity_MeanIntensity_OrigV5,Cells|Intensity_MeanIntensity_CorrER,Cells|Intensity_IntegratedIntensity_OrigV5,Cells|Intensity_IntegratedIntensity_OrigER,Cells|Intensity_IntegratedIntensity_CorrV5,Cells|Intensity_IntegratedIntensity_CorrER,Cells|Intensity_MedianIntensity_OrigER,Cells|Intensity_MedianIntensity_OrigV5,Cells|Intensity_MedianIntensity_CorrV5,Cells|Intensity_MedianIntensity_CorrER,Cells|Intensity_StdIntensity_CorrER,Cells|Intensity_StdIntensity_CorrV5,Cells|Intensity_StdIntensity_OrigER,Cells|Intensity_StdIntensity_OrigV5,Cells|Location_Center_Y,Cells|Location_Center_X,Cells|Location_Center_Z,Cells|Correlation_Manders_CorrV5_CorrER,Cells|Correlation_Manders_OrigER_OrigV5,Cells|Correlation_Manders_CorrER_CorrV5,Cells|Correlation_Manders_OrigV5_OrigER,Cells|Correlation_RWCperObj_CorrER_CorrV5,Cells|Correlation_RWCperObj_CorrER_CorrV5_aboveThreshPixels_abs,Cells|Correlation_RWCperObj_CorrER_CorrV5_aboveThreshPixels_rel,Cells|Correlation_RWCperObj_OrigV5_OrigER,Cells|Correlation_RWCperObj_CorrV5_CorrER,Cells|Correlation_RWCperObj_OrigER_OrigV5,Cells|Correlation_RWCperObj_OrigER_OrigV5_aboveThreshPixels_rel,Cells|Correlation_RWCperObj_OrigER_OrigV5_aboveThreshPixels_abs,Cells|Correlation_Correlation_CorrER_CorrV5,Cells|Correlation_Correlation_OrigER_OrigV5,Cells|Correlation_RWC_CorrER_CorrV5,Cells|Correlation_RWC_OrigV5_OrigER,Cells|Correlation_RWC_CorrV5_CorrER,Cells|Correlation_RWC_OrigER_OrigV5,Cells|Number_Object_Number,Cytoplasm|Correlation_RWC_CorrV5_CorrER,Cytoplasm|Correlation_RWC_CorrER_CorrV5,Cytoplasm|Correlation_RWC_OrigER_OrigV5,Cytoplasm|Correlation_RWC_OrigV5_OrigER,Cytoplasm|Correlation_Manders_CorrV5_CorrER,Cytoplasm|Correlation_Manders_OrigER_OrigV5,Cytoplasm|Correlation_Manders_OrigV5_OrigER,Cytoplasm|Correlation_Manders_CorrER_CorrV5,Cytoplasm|Correlation_RWCperObj_OrigER_OrigV5,Cytoplasm|Correlation_RWCperObj_OrigER_OrigV5_aboveThreshPixels_rel,Cytoplasm|Correlation_RWCperObj_OrigER_OrigV5_aboveThreshPixels_abs,Cytoplasm|Correlation_RWCperObj_CorrER_CorrV5,Cytoplasm|Correlation_RWCperObj_CorrER_CorrV5_aboveThreshPixels_abs,Cytoplasm|Correlation_RWCperObj_CorrER_CorrV5_aboveThreshPixels_rel,Cytoplasm|Correlation_RWCperObj_OrigV5_OrigER,Cytoplasm|Correlation_RWCperObj_CorrV5_CorrER,Cytoplasm|Correlation_Correlation_CorrER_CorrV5,Cytoplasm|Correlation_Correlation_OrigER_OrigV5,Cytoplasm|Intensity_StdIntensity_CorrV5,Cytoplasm|Intensity_StdIntensity_OrigER,Cytoplasm|Intensity_StdIntensity_CorrER,Cytoplasm|Intensity_StdIntensity_OrigV5,Cytoplasm|Intensity_MeanIntensity_OrigER,Cytoplasm|Intensity_MeanIntensity_OrigV5,Cytoplasm|Intensity_MeanIntensity_CorrV5,Cytoplasm|Intensity_MeanIntensity_CorrER,Cytoplasm|Intensity_MedianIntensity_OrigV5,Cytoplasm|Intensity_MedianIntensity_CorrV5,Cytoplasm|Intensity_MedianIntensity_CorrER,Cytoplasm|Intensity_MedianIntensity_OrigER,Cytoplasm|Intensity_IntegratedIntensity_OrigER,Cytoplasm|Intensity_IntegratedIntensity_CorrV5,Cytoplasm|Intensity_IntegratedIntensity_OrigV5,Cytoplasm|Intensity_IntegratedIntensity_CorrER
+    Representation of Nan/Inf:NaN
+    Add a prefix to file names?:No
+    Filename prefix:MyExpt_
+    Overwrite existing files without warning?:Yes
+    Data to export:Cells
+    Combine these object measurements with those of the previous object?:No
+    File name:DATA.csv
+    Use the object name for the file name?:Yes
+    Data to export:Cytoplasm
+    Combine these object measurements with those of the previous object?:Yes
+    File name:DATA.csv
+    Use the object name for the file name?:Yes

@@ -25,3 +25,40 @@ Single cell RNA-Seq data from human pLGG tumors is deposited at [this: GEO]
 ```
 python /pomt_manuscript_code/fusion_partner_analysis/infer_kiaa1549_tm_domain.py
 ```
+
+
+### Cellprofiler image analysis scripts
+Scripts necessary for running cellprofiler to analyze KIAA1549::BRAF localization are in the cell_profiler subdirectory
+
+
+### Analysis of number of unique fusion species in pediatric and adult tumors
+
+
+
+### Analysis of scRNA-Seq data
+
+
+
+### Analysis of POLR2B chronos score
+
+
+### Analysis of IUE RNA-Seq
+
+
+### Analysis of BRAF fusion breakpoints
+
+
+### Generating oncoprint
+
+
+### Predicting myristoylation motif or transmembrane domain
+
+
+### Analysis of screen results
+
+
+### Analaysis of DepMap scores for POMT and DPM complex protein
+
+
+### 
+
