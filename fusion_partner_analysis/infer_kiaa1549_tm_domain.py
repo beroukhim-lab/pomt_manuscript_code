@@ -7,6 +7,9 @@ from Bio import Entrez, SeqIO
 import matplotlib.pyplot as plt 
 import seaborn as sns
 
+plt.rcParams["font.family"] = "Arial"
+plt.rcParams["pdf.fonttype"] = 42
+
 #Input KIAA Sequence
 KIAA1549_SEQUENCE = "MPGARRRRRGAAMEGKPRAGVALAPGPSGRRPSARCARRRRPGLLLPGLWLLLLARPASCAPDELSPEQH\nNLSLYSMELVLKKSTGHSAAQVALTETAPGSQHSSPLHVTAPPSATTFDTAFFNQGKQTKSTADPSIFVA\nTYVSVTSKEVAVNDDEMDNFLPDTHWTTPRMVSPIQYITVSPPGLPREALEPMLTPSLPMVSLQDEEVTS\nGWQNTTRQPAAYAESASHFHTFRSAFRTSEGIVPTPGRNLVLYPTDAYSHLSSRTLPEIVASLTEGVETT\nLFLSSRSLMPQPLGDGITIPLPSLGEVSQPPEEVWATSADRYTDVTTVLSQSLEETISPRTYPTVTASHA\nALAFSRTHSPLLSTPLAFASSASPTDVSSNPFLPSDSSKTSELHSNSALPGPVDNTHILSPVSSFRPYTW\nCAACTVPSPQQVLATSLMEKDVGSGDGAETLCMTVLEESSISLMSSVVADFSEFEEDPQVFNTLFPSRPI\nVPLSSRSMEISETSVGISAEVDMSSVTTTQVPPAHGRLSVPASLDPTAGSLSVAETQVTPSSVTTAFFSV\nITSILLDSSFSVIANKNTPSLAVRDPSVFTPYSLVPSVESSLFSDQERSSFSEHKPRGALDFASSFFSTP\nPLELSGSISSPSEAPASLSLMPSDLSPFTSQSFSPLVETFTLFDSSDLQSSQLSLPSSTNLEFSQLQPSS\nELPLNTIMLLPSRSEVSPWSSFPSDSLEFVEASTVSLTDSEAHFTSAFIETTSYLESSLISHESAVTALV\nPPGSESFDILTAGIQATSPLTTVHTTPILTESSLFSTLTPPDDQISALDGHVSVLASFSKAIPTGTVLIT\nDAYLPSGSSFVSEATPFPLPTELTVVGPSLTPTEVPLNTSTEVSTTSTGAATGGPLDSTLMGDAASQSPP\nESSAAPPLPSLRPVTAFTLEATVDTPTLATAKPPYVCDITVPDAYLITTVLARRAVQEYIITAIKEVLRI\nHFNRAVELKVYELFTDFTFLVTSGPFVYTAISVINVLINSKLVRDQTPLILSVKPSFLVPESRFQVQTVL\nQFVPPSVDTGFCNFTQRIEKGLMTALFEVRKHHQGTYNLTVQILNITISSSRVTPRRGPVNIIFAVKSTQ\nGFLNGSEVSELLRNLSVVEFSFYLGYPVLQIAEPFQYPQLNLSQLLKSSWVRTVLLGVMEKQLQNEVFQA\nEMERKLAQLLSEVSTRRRMWRRATVAAGNSVVQVVNVSRLEGDDNPVQLIYFVEDQDGERLSAVKSSDLI\nNKMDLQRAAIILGYRIQGVIAQPVDRVKRPSPESQSNNLWVIVGVVIPVLVVMVIVVILYWKLCRTDKLD\nFQPDTVANIQQRQKLQIPSVKGFDFAKQHLGQHNKDDILIIHEPAPLPGPLKDHTTPSENGDVPSPKSKI\nPSKNVRHRGRVSPSDADSTVSEESSERDAGDKTPGAVNDGRSHRAPQSGPPLPSSGNEQHSSASIFEHVD\nRISRPPEASRRVPSKIQLIAMQPIPAPPVQRPSPADRVAESNKINKEIQTALRHKSEIEHHRNKIRLRAK\nRRGHYEFPVVDDLSSGDTKERHRVYRRAQMQIDKILDPTASVPSVFIEPRKSSRIKRSPKPRRKHQVNGC\nPADAEKDRLITTDSDGTYRRPPGVHNSAYIGCPSDPDLPADVQTPSSVELGRYPALPFPASQYIPPQPSI\nEEARQTMHSLLDDAFALVAPSSQPASTAGVGPGVPPGLPANSTPSQEERRATQWGSFYSPAQTANNPCSR\nYEDYGMTPPTGPLPRPGFGPGLLQSTELVPPDPQQPQASAEAPFAARGIYSEEMPSVARPRPVGGTTGSQ\nIQHLTQVGIASRIGAQPVEIPPSRGSQYGGPGWPSYGEDEAGRREATHMLGHQEYSSSPLFQVPRTSGRE\nPSAPSGNLPHRGLQGPGLGYPTSSTEDLQPGHSSASLIKAIREELLRLSQKQSTVQNFHS"
 
@@ -93,33 +96,75 @@ def check_seq(topology_df: pd.DataFrame, seq: str) -> bool:
 
 
 def plot_hydro_tmhmm(topology_df: pd.DataFrame, output_path: str) -> None:
-    """Plots the topology data and saves it to a PDF."""
-    fig, axs = plt.subplots(nrows=5, ncols=1, figsize=(10, 12), sharex=True)
+    """Plot hydrophobicity with a compact topology map overlaid at the top."""
+    topology_columns = ['signal_peptide', 'extracellular', 'membrane', 'intracellular']
+    topology_labels = {
+        'signal_peptide': 'Signal peptide',
+        'extracellular': 'Extracellular',
+        'membrane': 'Membrane',
+        'intracellular': 'Intracellular'
+    }
+    topology_colors = {
+        'signal_peptide': '#00FF66',
+        'extracellular': '#FF00FF',
+        'membrane': '#FFFF00',
+        'intracellular': '#00E5FF'
+    }
 
-    sns.lineplot(data=topology_df, x=topology_df.index, y="signal_peptide", color="blue", ax=axs[0])
-    axs[0].set_title('Signal Peptide')
+    plot_df = topology_df.copy()
+    plot_df['residue_index'] = np.arange(1, len(plot_df) + 1)
+    plot_df['topology_state'] = plot_df[topology_columns].idxmax(axis=1)
 
-    sns.lineplot(data=topology_df, x=topology_df.index, y="extracellular", color="black", ax=axs[1])
-    axs[1].set_title('Extracellular')
+    fig, ax = plt.subplots(figsize=(14, 5.5))
 
-    sns.lineplot(data=topology_df, x=topology_df.index, y="membrane", color="red", ax=axs[2])
-    axs[2].set_title('Membrane')
+    sns.lineplot(
+        data=plot_df,
+        x='residue_index',
+        y='hydro',
+        color='#FF5A00',
+        linewidth=2.2,
+        ax=ax
+    )
+    ax.set_title('KIAA1549 Hydrophobicity with DeepTMHMM Topology Map', fontsize=14, pad=16)
+    ax.set_xlabel('Residue Index')
+    ax.set_ylabel('Kyte-Doolittle hydrophobicity')
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
 
-    sns.lineplot(data=topology_df, x=topology_df.index, y="intracellular", color="orange", ax=axs[3])
-    axs[3].set_title('Intracellular')
+    y_bottom, y_top = 0.94, 0.995
+    state_groups = plot_df['topology_state'].ne(plot_df['topology_state'].shift()).cumsum()
 
-    sns.lineplot(data=topology_df, x=topology_df.index, y="hydro", color="pink", ax=axs[4])
-    axs[4].set_title('Hydrophobicity')
+    for _, segment_df in plot_df.groupby(state_groups, sort=False):
+        state = segment_df['topology_state'].iloc[0]
+        segment_start = segment_df['residue_index'].iloc[0] - 0.5
+        segment_end = segment_df['residue_index'].iloc[-1] + 0.5
+        segment_width = segment_end - segment_start
 
-    plt.xlabel('Residue Index')
-    
-    for ax in axs:
-        ax.set_ylabel('Probability / Score')
+        ax.axvspan(
+            segment_start,
+            segment_end,
+            ymin=y_bottom,
+            ymax=y_top,
+            facecolor=topology_colors[state],
+            edgecolor='white',
+            linewidth=0.8,
+            alpha=0.95
+        )
+        if segment_width >= 40:
+            ax.text(
+                segment_start + (segment_width / 2),
+                (y_bottom + y_top) / 2,
+                topology_labels[state],
+                transform=ax.get_xaxis_transform(),
+                ha='center',
+                va='center',
+                fontsize=8,
+                color='black'
+            )
 
     plt.tight_layout()
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    plt.rcParams['pdf.fonttype'] = 42
     plt.savefig(output_path, dpi=600, bbox_inches='tight')
     plt.show()
 
